@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cookie Consent Plugin Demo</title>
+    <link rel="stylesheet" href="../src/cookie-consent.css" />
+    <style>
+      body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin: 0; padding: 0 16px 160px; }
+      header { padding: 24px 0; border-bottom: 1px solid #eee; }
+      main { max-width: 880px; margin: 0 auto; padding: 24px 0; }
+      code { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+      .demo-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin: 16px 0; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Cookie Consent Plugin Demo</h1>
+      <p>This page demonstrates deferring scripts and iframes until consent is granted.</p>
+      <button onclick="window.CookieConsent.openSettings()">Open settings</button>
+    </header>
+    <main>
+      <section class="demo-card">
+        <h2>Deferred script (analytics)</h2>
+        <p>Below script is blocked until analytics consent. After accepting, open console to see the log.</p>
+        <script type="text/plain" data-cookie-category="analytics">
+          console.log('[CookieConsent demo] Analytics script executed.');
+        </script>
+      </section>
+
+      <section class="demo-card">
+        <h2>Deferred iframe (marketing)</h2>
+        <p>Iframe will load only after marketing consent.</p>
+        <iframe
+          title="Example video"
+          width="560" height="315" frameborder="0"
+          allowfullscreen
+          data-cookie-category="marketing"
+          data-cookie-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        ></iframe>
+      </section>
+
+      <section class="demo-card">
+        <h2>Programmatic API</h2>
+        <pre><code>window.CookieConsent.hasConsent('analytics')</code></pre>
+      </section>
+    </main>
+
+    <script src="../src/cookie-consent.js" defer></script>
+    <script>
+      // Optional: customize initialization
+      window.addEventListener('DOMContentLoaded', function() {
+        // Re-init with custom options (demo):
+        window.CookieConsent.init({
+          brandName: 'Parcel System Demo',
+          policyUrl: 'https://example.com/privacy',
+          expireDays: 180,
+          bannerPosition: 'bottom',
+          categories: [
+            { key: 'necessary', label: 'Necessary', description: 'Required for core functionality', required: true },
+            { key: 'analytics', label: 'Analytics', description: 'Helps us understand usage' },
+            { key: 'marketing', label: 'Marketing', description: 'Personalized content and ads' }
+          ]
+        });
+      });
+    </script>
+  </body>
+  </html>
+
+
